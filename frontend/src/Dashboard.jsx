@@ -5,11 +5,18 @@ const tasks = [
     { id: 3, title: "Task API", who: "Priya", status: "In Progress", blocked: "Waiting for review" },
     { id: 4, title: "Database design", who: "Riya", status: "Done" },
 ];
+const users = [["Neha", "Manager"], ["Priya", "Employee"], ["Aman", "Employee"], ["Riya", "Employee"]];
 const columns = ["To Do", "In Progress", "Done"];
 
 export default function Dashboard({ user, onLogout }) {
-    const open = tasks.filter((t) => t.status !== "Done");
-    const people = [...new Set(tasks.map((t) => t.who))];
+    const isAdmin = user.role === "Admin";
+    // demo: the signed-in employee is Priya
+    const visible = user.role === "Employee" ? tasks.filter((t) => t.who === "Priya") : tasks;
+    const open = visible.filter((t) => t.status !== "Done");
+    const stats = isAdmin
+        ? [["Users", users.length], ["Projects", 1], ["Open tasks", open.length]]
+        : [["Open tasks", open.length], ["Completed", visible.length - open.length],
+            ["Blocked", visible.filter((t) => t.blocked).length]];
 
     return (
         <div className="app">
@@ -29,30 +36,43 @@ export default function Dashboard({ user, onLogout }) {
                 </header>
 
                 <div className="grid">
-                    <div className="box">Open tasks<b>{open.length}</b></div>
-                    <div className="box">Completed<b>{tasks.length - open.length}</b></div>
-                    <div className="box">Blocked<b>{tasks.filter((t) => t.blocked).length}</b></div>
-                </div>
-
-                <div className="grid">
-                    {columns.map((col) => (
-                        <div className="column" key={col}>
-                            <h4>{col}</h4>
-                            {tasks.filter((t) => t.status === col).map((t) => (
-                                <div className="task" key={t.id}>
-                                    <strong>{t.title}</strong>
-                                    <p>{t.who}</p>
-                                    {t.blocked && <span>Blocked: {t.blocked}</span>}
-                                </div>
-                            ))}
-                        </div>
+                    {stats.map(([label, value]) => (
+                        <div className="box" key={label}>{label}<b>{value}</b></div>
                     ))}
                 </div>
 
-                {user.role !== "Employee" && (
+                {isAdmin ? (
                     <div className="box">
-                        Team workload (open tasks)
-                        {people.map((name) => (
+                        <h4>Users and roles</h4>
+                        <table>
+                            <tbody>
+                            {users.map(([name, role]) => (
+                                <tr key={name}><td>{name}</td><td>{role}</td></tr>
+                            ))}
+                            </tbody>
+                        </table>
+                    </div>
+                ) : (
+                    <div className="grid">
+                        {columns.map((col) => (
+                            <div className="column" key={col}>
+                                <h4>{col}</h4>
+                                {visible.filter((t) => t.status === col).map((t) => (
+                                    <div className="task" key={t.id}>
+                                        <strong>{t.title}</strong>
+                                        <p>{t.who}</p>
+                                        {t.blocked && <span>Blocked: {t.blocked}</span>}
+                                    </div>
+                                ))}
+                            </div>
+                        ))}
+                    </div>
+                )}
+
+                {user.role === "Manager" && (
+                    <div className="box">
+                        <h4>Team workload (open tasks)</h4>
+                        {[...new Set(tasks.map((t) => t.who))].map((name) => (
                             <p key={name}>{name}: {open.filter((t) => t.who === name).length}</p>
                         ))}
                     </div>
