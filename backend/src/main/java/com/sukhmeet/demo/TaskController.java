@@ -10,20 +10,23 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/tasks")
 public class TaskController {
 
-    private final List<Task> tasks = new ArrayList<>();
+    private final TaskRepository repo;
+
+    public TaskController(TaskRepository repo) {   // Spring passes it in
+        this.repo = repo;
+    }
 
     @GetMapping
     public List<Task> getTasks() {
-        return tasks;
+        return repo.findAll();
     }
 
     @PostMapping
     public ResponseEntity<Task> addTask(@RequestBody Task request) {
-        if (request.title() == null || request.title().isBlank()) {
+        if (request.getTitle() == null || request.getTitle().isBlank()) {
             return ResponseEntity.badRequest().build();
         }
-        Task task = new Task(tasks.size() + 1, request.title(), request.assignee(), "TODO");
-        tasks.add(task);
-        return ResponseEntity.status(HttpStatus.CREATED).body(task);
+        Task task = new Task(request.getTitle(), request.getAssignee(), "TODO");
+        return ResponseEntity.status(HttpStatus.CREATED).body(repo.save(task));
     }
 }
