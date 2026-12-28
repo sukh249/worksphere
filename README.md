@@ -34,4 +34,4 @@ React, Vite, Java 21, Spring Boot, Spring Data JPA, PostgreSQL (Supabase), Verce
 [Project planning](docs/planning.pdf)
 
 ## Current Limitations
-Login is a UI prototype without real authentication. The user list is demo data.
+Email and password login uses Supabase Auth. Users choose their own role at sign-up, the API is not yet protected, and the Admin user list is demo data.
