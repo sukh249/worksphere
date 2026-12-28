@@ -33,5 +33,5 @@ React, Vite, Java 21, Spring Boot, Spring Data JPA, PostgreSQL (Supabase), Verce
 ## Documents
 [Project planning](docs/planning.pdf)
 
-## Current Limitations
+## User Authentication
 Email and password login uses Supabase Auth. Users choose their own role at sign-up, the API is not yet protected, and the Admin user list is demo data.
