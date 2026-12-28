@@ -41,3 +41,19 @@ header { display: flex; justify-content: space-between; align-items: center; }
 @media (max-width: 800px) { .app, .grid { grid-template-columns: 1fr; } }
 table { width: 100%; border-collapse: collapse; }
 td { padding: 10px; border-bottom: 1px solid #e2e8f0; }
+.app { --accent: #0f766e; --side: #134e4a; }
+.app.admin { --accent: #7c3aed; --side: #2e1065; }
+.app.manager { --accent: #2563eb; --side: #172554; }
+.app.employee { --accent: #ea580c; --side: #431407; }
+.app aside { background: var(--side); }
+.app aside a { cursor: pointer; }
+.app aside a.active, .app button { background: var(--accent); }
+.app button:hover { filter: brightness(1.15); }
+.app .box { border-top: 4px solid var(--accent); }
+.app .box b { color: var(--accent); }
+.app .task { border-left-color: var(--accent); }
+.app form { max-width: none; flex-direction: row; flex-wrap: wrap; padding: 16px; }
+.actions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+.actions button { padding: 5px 10px; font-size: 12px; }
+progress { display: block; width: 100%; accent-color: var(--accent); }
+.error { background: #fee2e2; color: #b91c1c; padding: 12px; border-radius: 8px; }
