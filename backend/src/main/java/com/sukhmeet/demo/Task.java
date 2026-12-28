@@ -26,4 +26,8 @@ public class Task {
     public String getAssignee() { return assignee; }
     public String getStatus() { return status; }
     public String getBlockedReason() { return blockedReason; }
+    public void update(String status, String blockedReason) {
+        this.status = status;
+        this.blockedReason = blockedReason;
+    }
 }
