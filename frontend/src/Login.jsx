@@ -1,13 +1,19 @@
 import { useState } from "react";
+import { supabase } from "./supabase";
 
 export default function Login({ onLogin }) {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [role, setRole] = useState("Employee");
+    const [isNew, setIsNew] = useState(false);
 
-    function handleSubmit(e) {
+    async function handleSubmit(e) {
         e.preventDefault();
-        onLogin({ email, role });
+        const { data, error } = isNew
+            ? await supabase.auth.signUp({ email, password, options: { data: { role } } })
+            : await supabase.auth.signInWithPassword({ email, password });
+        if (error) return alert(error.message);
+        onLogin({ email, role: data.user.user_metadata.role || "Employee" });
     }
 
     return (
@@ -24,26 +30,28 @@ export default function Login({ onLogin }) {
 
             <section className="panel">
                 <form onSubmit={handleSubmit}>
-                    <h3>Welcome back</h3>
-                    <p>Sign in to your workspace</p>
-
+                    <h3>{isNew ? "Create account" : "Welcome back"}</h3>
                     <label>Work email
-                        <input type="email" placeholder="you@company.com" required
-                               value={email} onChange={(e) => setEmail(e.target.value)} />
+                        <input type="email" required value={email}
+                               onChange={(e) => setEmail(e.target.value)} />
                     </label>
                     <label>Password
-                        <input type="password" placeholder="••••••••" required
-                               value={password} onChange={(e) => setPassword(e.target.value)} />
+                        <input type="password" required minLength={6} value={password}
+                               onChange={(e) => setPassword(e.target.value)} />
                     </label>
-                    <label>Role
-                        <select value={role} onChange={(e) => setRole(e.target.value)}>
-                            <option>Admin</option>
-                            <option>Manager</option>
-                            <option>Employee</option>
-                        </select>
-                    </label>
-
-                    <button>Sign in</button>
+                    {isNew && (
+                        <label>Role
+                            <select value={role} onChange={(e) => setRole(e.target.value)}>
+                                <option>Admin</option>
+                                <option>Manager</option>
+                                <option>Employee</option>
+                            </select>
+                        </label>
+                    )}
+                    <button>{isNew ? "Sign up" : "Sign in"}</button>
+                    <button type="button" onClick={() => setIsNew(!isNew)}>
+                        {isNew ? "I have an account" : "Create an account"}
+                    </button>
                 </form>
             </section>
         </div>
