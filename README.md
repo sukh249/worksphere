@@ -38,3 +38,7 @@ Email and password login uses Supabase Auth. Users choose their own role at sign
 
 ## Architecture
 ![How WorkSphere works](docs/architecture.png)
+
+## API Testing (Postman)
+![GET tasks](docs/postman-get.png)
+![POST task](docs/postman-post.png)
