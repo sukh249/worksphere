@@ -35,3 +35,6 @@ React, Vite, Java 21, Spring Boot, Spring Data JPA, PostgreSQL (Supabase), Verce
 
 ## User Authentication
 Email and password login uses Supabase Auth. Users choose their own role at sign-up, the API is not yet protected, and the Admin user list is demo data.
+
+## Architecture
+![How WorkSphere works](docs/architecture.png)
